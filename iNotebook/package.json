@@ -6,7 +6,7 @@
     "bootstrap": "^5.3.8",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "react-router-dom": "^6.30.3"
+    "react-router-dom": "^7.18.8"
   },
   "scripts": {
     "start": "vite --port 3000 --strictPort",
@@ -18,7 +18,7 @@
     "node": ">=22.12.0"
   },
   "devDependencies": {
-    "vite": "^8.0.0",
-    "concurrently": "^9.2.1"
+    "concurrently": "^9.2.1",
+    "vite": "^8.0.0"
   }
 }
