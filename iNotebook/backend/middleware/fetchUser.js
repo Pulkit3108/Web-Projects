@@ -1,16 +1,12 @@
-const jwt = require("jsonwebtoken");
-const JWT_SECRET = "secret";
+const { verify } = require("../token");
 
-const fetchUser = (req, res, next) => {
+module.exports = (req, res, next) => {
   const token = req.header("auth-token");
-  if (!token) return res.status(401).send("Access denied. No token provided.");
+  if (!token) return res.status(401).send("Missing session.");
   try {
-    const verified = jwt.verify(token, JWT_SECRET);
-    req.user = verified.user;
-    next();
-  } catch (err) {
-    res.status(400).send("Invalid token.");
+    req.user = verify(token);
+  } catch {
+    return res.status(401).send("Invalid or expired session.");
   }
+  next();
 };
-
-module.exports = fetchUser;

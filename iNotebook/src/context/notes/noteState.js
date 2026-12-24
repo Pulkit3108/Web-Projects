@@ -3,6 +3,12 @@ import { useState } from "react";
 
 const NoteState = (props) => {
   const host = "http://localhost:5000";
+  const sessionExpired = (response) => {
+    if (response.status !== 401) return false;
+    localStorage.removeItem("token");
+    window.location.replace("/login");
+    return true;
+  };
   const notesInitial = [];
   const [notes, setNotes] = useState(notesInitial);
 
@@ -15,6 +21,7 @@ const NoteState = (props) => {
           localStorage.getItem("token"),
       },
     });
+    if (sessionExpired(response) || !response.ok) return;
     const data = await response.json();
     setNotes(data);
   };
@@ -33,6 +40,7 @@ const NoteState = (props) => {
         tag,
       }),
     });
+    if (sessionExpired(response) || !response.ok) return;
     const data = await response.json();
     setNotes([...notes, data]);
   };
@@ -46,6 +54,7 @@ const NoteState = (props) => {
           localStorage.getItem("token"),
       },
     });
+    if (sessionExpired(response) || !response.ok) return;
     await response.json();
     setNotes(notes.filter((note) => note._id !== id));
   };
@@ -64,8 +73,8 @@ const NoteState = (props) => {
         tag,
       }),
     });
+    if (sessionExpired(response) || !response.ok) return;
     const data = await response.json();
-    console.log(data);
     const newNotes = JSON.parse(JSON.stringify(notes));
     for (let i = 0; i < newNotes.length; i++) {
       if (newNotes[i]._id === id) {

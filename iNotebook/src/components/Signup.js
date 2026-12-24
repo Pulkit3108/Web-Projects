@@ -16,6 +16,10 @@ const Signup = (props) => {
   };
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (credentials.password !== credentials.cpassword) {
+      props.showAlert("Passwords must match", "danger");
+      return;
+    }
     const response = await fetch(`${host}/api/auth/createuser`, {
       method: "POST",
       headers: {

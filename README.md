@@ -32,3 +32,18 @@ Each directory is independent. Open the project README for its setup and run com
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## iNotebook local sessions
+
+Run the UI at \`http://localhost:3000\`. Start a disposable local MongoDB instance or provide
+\`MONGODB_URI\` through the backend process environment. From \`iNotebook/backend\`, install
+the locked dependencies, set a private random signing secret and launch the backend.
+
+\`\`\`bash
+npm ci
+export JWT_SECRET="$(node -p "require('node:crypto').randomBytes(32).toString('hex')")"
+node index.js
+\`\`\`
+
+Sessions expire after an hour. Sign in again after expiry or a secret change. Check that a
+new account can immediately open its own notes and that a signed-out request fails.

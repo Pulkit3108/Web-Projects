@@ -10,7 +10,7 @@ router.get("/fetchnotes", fetchUser, async (req, res) => {
     const notes = await Notes.find({ user: req.user.id });
     res.json(notes);
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    res.status(500).json({ message: "Note operation failed" });
   }
 });
 
@@ -37,7 +37,7 @@ router.post(
       const newNote = await note.save();
       res.json(newNote);
     } catch (error) {
-      res.status(500).json({ message: error.message });
+      res.status(500).json({ message: "Note operation failed" });
     }
   }
 );
@@ -50,7 +50,7 @@ router.put("/updatenote/:id", fetchUser, async (req, res) => {
       return res.status(404).json({ message: "Note not found" });
     }
     if (note.user.toString() !== req.user.id) {
-      return res.status(401).json({ message: "Not authorized" });
+      return res.status(403).json({ message: "Not authorized" });
     }
     if (req.body.title) {
       note.title = req.body.title;
@@ -64,7 +64,7 @@ router.put("/updatenote/:id", fetchUser, async (req, res) => {
     const updatedNote = await note.save();
     res.json(updatedNote);
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    res.status(500).json({ message: "Note operation failed" });
   }
 });
 
@@ -76,12 +76,12 @@ router.delete("/deletenote/:id", fetchUser, async (req, res) => {
       return res.status(404).json({ message: "Note not found" });
     }
     if (note.user.toString() !== req.user.id) {
-      return res.status(401).json({ message: "Not authorized" });
+      return res.status(403).json({ message: "Not authorized" });
     }
     await note.remove();
     res.json({ message: "Note removed" });
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    res.status(500).json({ message: "Note operation failed" });
   }
 });
 

@@ -1,13 +1,10 @@
 const express = require("express");
 const bcrypt = require("bcryptjs");
-const jwt = require("jsonwebtoken");
+const { issue } = require("../token");
 const router = express.Router();
-const User = require("../models/user");
+const User = require("../models/User");
 const fetchUser = require("../middleware/fetchUser");
 const { body, validationResult } = require("express-validator");
-
-// const JWT_SECRET = process.env.JWT_SECRET;
-const JWT_SECRET = "secret";
 
 // Create a new user
 router.post(
@@ -23,7 +20,7 @@ router.post(
     let success = false;
     const errors = validationResult(req);
     if (!errors.isEmpty()) {
-      return res.status(400).json({ success, errors: errors.array() });
+      return res.status(400).json({ success, errors: errors.array().map(({ msg }) => ({ msg })) });
     }
     try {
       let user = await User.findOne({ email: req.body.email });
@@ -39,16 +36,17 @@ router.post(
         email: req.body.email,
         password: hashedPassword,
       });
-      const authToken = jwt.sign({ id: user.id }, JWT_SECRET);
+      const authToken = issue(user.id);
       success = true;
       res.json({
         success,
-        user: user,
+        user: { id: user.id, name: user.name, email: user.email },
+        authToken,
         token: authToken,
       });
     } catch (err) {
-      console.error(err.message);
-      res.status(500).send("Server Error");
+      console.error("Account operation failed");
+      res.status(500).json({ success: false, message: "Server Error" });
     }
   }
 );
@@ -66,7 +64,7 @@ router.post(
     let success = false;
     const errors = validationResult(req);
     if (!errors.isEmpty()) {
-      return res.status(400).json({ errors: errors.array() });
+      return res.status(400).json({ errors: errors.array().map(({ msg }) => ({ msg })) });
     }
     try {
       const { email, password } = req.body;
@@ -82,17 +80,12 @@ router.post(
           .status(400)
           .json({ errors: [{ msg: "Invalid Credentials" }] });
       }
-      const data = {
-        user: {
-          id: user.id,
-        },
-      };
-      const authToken = jwt.sign(data, JWT_SECRET);
+      const authToken = issue(user.id);
       success = true;
       res.json({ success, authToken });
     } catch (err) {
-      console.error(err.message);
-      res.status(500).send("Server Error");
+      console.error("Account operation failed");
+      res.status(500).json({ success: false, message: "Server Error" });
     }
   }
 );
@@ -103,8 +96,8 @@ router.post("/profile", fetchUser, async (req, res) => {
     const user = await User.findById(req.user.id).select("-password");
     res.send(user);
   } catch (err) {
-    console.error(err.message);
-    res.status(500).send("Server Error");
+    console.error("Account operation failed");
+    res.status(500).json({ success: false, message: "Server Error" });
   }
 });
 
