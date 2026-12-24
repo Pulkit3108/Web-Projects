@@ -47,7 +47,7 @@ export default function TextForm(props) {
             <h2>{props.title}</h2>
             <div className="mb-3">
                 <textarea className="form-control" value={text} style={{backgroundColor: props.mode=== 'dark' ? 'grey' : 'white',color: props.mode=== 'dark' ? 'white' : 'black'}} onChange={handleOnChange} id="myBox" rows="8"></textarea>
-            </div> 
+            </div>
             <button className="btn btn-primary mx-2" onClick={handleUpperCaseClick} >UpperCase</button>
             <button className="btn btn-primary mx-2" onClick={handleLowerCaseClick} >LowerCase</button>
             <button className="btn btn-primary mx-2" onClick={handleCapitalizeClick} >Capitalize</button>
@@ -69,4 +69,3 @@ export default function TextForm(props) {
         </>
     )
 }
-

@@ -78,7 +78,7 @@ router.delete("/deletenote/:id", fetchUser, async (req, res) => {
     if (note.user.toString() !== req.user.id) {
       return res.status(403).json({ message: "Not authorized" });
     }
-    await note.remove();
+    await note.deleteOne();
     res.json({ message: "Note removed" });
   } catch (error) {
     res.status(500).json({ message: "Note operation failed" });

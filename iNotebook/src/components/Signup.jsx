@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { useHistory } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 const host = "http://localhost:5000";
 
 const Signup = (props) => {
@@ -9,7 +9,7 @@ const Signup = (props) => {
     password: "",
     cpassword: "",
   });
-  let history = useHistory();
+  const navigate = useNavigate();
 
   const onChange = (e) => {
     setCredentials({ ...credentials, [e.target.name]: e.target.value });
@@ -34,7 +34,7 @@ const Signup = (props) => {
     const data = await response.json();
     if (data.success) {
       localStorage.setItem("token", data.authToken);
-      history.push("/");
+      navigate("/");
       props.showAlert("Account created successfully", "success");
     } else {
       props.showAlert("Invalid Credentials!", "danger");

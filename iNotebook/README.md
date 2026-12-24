@@ -4,6 +4,8 @@ A MERN notes application with registration, sign-in, and note CRUD operations.
 
 ## Run Locally
 
+Use Node.js 22.12+ and npm. The frontend uses Vite.
+
 Install dependencies for both the React frontend and Express backend:
 
 ```bash

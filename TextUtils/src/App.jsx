@@ -17,7 +17,7 @@ function App() {
     , 2000);
   };
 
-  const toggleMode = () => {                  
+  const toggleMode = () => {
     if(mode === 'light') {
       setMode('dark');
       document.body.style.backgroundColor = '#110d2c';

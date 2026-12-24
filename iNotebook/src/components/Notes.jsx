@@ -2,10 +2,10 @@ import React, { useContext, useEffect, useRef, useState } from "react";
 import NoteContext from "../context/notes/noteContext";
 import NoteItem from "./NoteItem";
 import AddNote from "./AddNote";
-import { useHistory } from "react-router";
+import { useNavigate } from "react-router-dom";
 
 const Notes = (props) => {
-  let history = useHistory();
+  const navigate = useNavigate();
   const context = useContext(NoteContext);
   const { notes, getNotes, editNote } = context;
   const [note, setNote] = useState({
@@ -29,7 +29,7 @@ const Notes = (props) => {
     if(localStorage.getItem('token')){
       getNotes();
     } else {
-      history.push('/login');
+      navigate('/login');
     }
     // eslint-disable-next-line
   }, []);
